@@ -1,0 +1,71 @@
+Q a: I2C stands for inter-integrated bus circuit protocol.
+    It has two pins - SDA(data) , SCL(clock).
+    It is a serial transmission protocol with frame of -
+    -> writing a single bit 
+	Start bit , slave address + W, ACK , Register address , ACK , data , ACK , Stop bit
+    -> reading a single bit 
+       Start bit , slave address + W, ACK , Register address , ACK , Start bit , slave address + R, ACK ,data , NACK , Stop bit
+       It has acknowledgement of whether data is received or not.
+       
+       
+       SPI stands for serial peripheral interface protocol.
+       It has four pins - Clock , MISO(Master IN Slave OUT) , MOSI(Master OUT Slave IN) , SS(Slave select).
+       It is a parallel transmission protocol.
+       It has two types - 
+	-> Normal SPI (All slaves have their own SS , can have different clock)
+	-> Daisy chained SPI (All slaves are interconnected, same clock)
+	It doesn't acknowledge whether data is received or not.
+
+SPI is faster when compared to I2C.
+In I2C only limited no. of slave devices can be connected() while in SPI one can connect __ no of slave devices.
+       
+       
+Q b: UART(Universal Asynchronus Receiver Transmitter) have 2 pins Tx(transmitter) ans Rx(receiver). It supports a full duplex transmission. It does data transfer without clock by using baud rate , both receiver and transmitter are set at same baud rate so that data transmission can take place without clock.        
+       
+       
+Q c: Endianess is type for storage of data used by memory. 
+     It is of two types - Little Endian(MSB in lower segment of memory and LSB in higher segment) and Big Endian(MSB in higher segment of memory and LSB in lower segment).
+
+     Little Endian was present in my hardware platform.
+   
+       
+Q d: htop, free -h(human readable format) , or disk usage analyzer can be used or system monitor
+
+
+Q e: gcc -g file.c 
+     -g is added to get debug symbols in gdb debugger.
+     
+     
+Q f: Function pointer are useful as they are faster than normal functions. Allow indirect function call using dynamic memory.
+
+	Example of pointer function - 
+
+	In thread
+
+	void *func()
+	{
+		printf("This is a pointer function\n");
+	}
+	int main()
+	{
+		pthread_t thread;
+		pthread_create(&thread,NULL,&func,NULL);
+		pthread_join(thread,NULL);
+		return 0;
+	}
+
+
+Q g: If memory of variable is getting corrupted then one can use gdb debugger to view actual problem.
+	gcc -g file.c
+	gdb ./a.out
+	layout next
+	layout next
+	break main
+	r
+	n
+	n
+	..
+	until you get an error
+	
+    Problems could be you forget to free memory, memory allocation inside while loop, memory required is too large.
+ 	   

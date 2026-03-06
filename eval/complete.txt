@@ -1,0 +1,9 @@
+3 - udp remaining
+4
+5 - start karne pe start ho raha hai but output nhi aa rha
+6
+7
+8 - alert ram 
+9
+10 - static remaining
+
